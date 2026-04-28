@@ -1,0 +1,11 @@
+services:
+  backend:
+    build: ./backend
+    ports: ["8000:8000"]
+    environment:
+      SECRET_KEY: change-this-secret-key
+      DATABASE_URL: sqlite:///./notion_lite.db
+  frontend:
+    build: ./frontend
+    ports: ["5173:5173"]
+    depends_on: [backend]
